@@ -16,15 +16,18 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
       - name: Instalar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: '8.9'
 
       - name: Preparar Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          cmdline-tools-version: '15859902'
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Descomprimir proyecto
         run: |
@@ -39,4 +42,5 @@ jobs:
         with:
           name: Mis-Bizum-APK
           path: work/MisBizum/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
           
