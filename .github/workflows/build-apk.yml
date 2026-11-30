@@ -86,11 +86,13 @@ jobs:
 
       - name: Compilar APK
         run: gradle -p "$PROJECT_DIR" assembleDebug
-
+      - name: Renombrar APK
+        run: |
+          cp work/MisBizum/app/build/outputs/apk/debug/app-debug.apk Mis_Bizum.apk
       - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
           name: Mis-Bizum-APK
-          path: work/MisBizum/app/build/outputs/apk/debug/app-debug.apk
+                    path: Mis_Bizum.apk
           if-no-files-found: error
           
